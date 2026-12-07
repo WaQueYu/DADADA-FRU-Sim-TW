@@ -1,11 +1,18 @@
 # DADADA FRU-Sim TW
 
+![版本](https://img.shields.io/badge/version-v0.6_Beta-blue) ![平台](https://img.shields.io/badge/platform-Windows_x64-lightgrey) ![語言](https://img.shields.io/badge/language-繁體中文-brightgreen) ![授權](https://img.shields.io/badge/code_license-GPL--3.0-blue)
+
 **絕光暗未來殲滅戰（絕伊甸）｜台服繁體中文練習模擬器**
 
 以 Waju-Sims / FRU-Sim 為基礎的非官方單人離線練習修改版，透過七名 NPC 隊友練習台服常用攻略。
 
 - 目前穩定使用版本：**v0.6 Beta**（已由使用者於 Windows 試玩確認）
 - 支援平台：Windows x64
+- 發布狀態：2026/12/07 已建立公開的 v0.6 預發布版本（Pre-release）。
+
+**[版本資訊與附件狀態](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.6)** · [操作說明](docs/使用說明.md) · [更新紀錄](CHANGELOG.md)
+
+> 注意：完整對應原始碼與第三方素材散布權仍待確認，建議暫停對外散布執行檔。
 
 ## 支援打法
 
@@ -29,7 +36,16 @@
 
 ## 下載與使用
 
-正式下載請見 [Releases](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases)（目前尚未發布）。已有相容的 v0.6 執行檔者，可將同名 EXE 和 PCK 放在同一資料夾，直接啟動 EXE，無須安裝 Godot。
+[v0.6 Beta 版本頁面](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.6) 已發布；目前附件仍待完整原始碼及素材授權確認。
+
+| 項目 | 資訊 |
+| --- | --- |
+| 附件 | DADADA_FRU_TW_v0.6.rar |
+| 容量 | 240.76 MB（240,760,641 bytes） |
+| 平台 | Windows x64 |
+| SHA-256（GitHub 記錄） | `e8f1e8ea1447dd484d064b5fc0119d0a4f4d0e241af5e610e4c7d6fbc8afccab` |
+
+已有合法取得的相容 v0.6 執行檔者，可將同名 EXE 和 PCK 放在同一資料夾，直接啟動 EXE，無須安裝 Godot 或額外插件。詳細操作及檔案校驗請見使用說明。
 
 - [繁體中文操作說明](docs/使用說明.md)
 - [版本更新紀錄](CHANGELOG.md)
@@ -49,6 +65,6 @@
 
 ## 授權
 
-原專案程式碼採 GPL-3.0，衍生程式碼依適用授權提供對應原始碼與原作者聲明。現有 [LICENSE](LICENSE) 保留不變。此 Repository 目前僅為發布準備，不是完整對應原始碼的交付。
+原專案程式碼採 GPL-3.0，衍生程式碼依適用授權提供對應原始碼與原作者聲明。現有 [LICENSE](LICENSE) 保留不變。目前 Repository 仍未包含完整對應原始碼。GitHub 自動產生的 Source code ZIP / TAR.GZ 只包含標籤所對應的 Repository 內容，不能替代完整對應原始碼。
 
-FINAL FANTASY XIV 相關商標及遊戲素材權利歸各權利人所有，不因 GPL 授權而自動取得散布權。本專案與 SQUARE ENIX 或遊戲官方營運團隊無關，僅供離線機制練習。未確認素材散布權前不公開發布完整 PCK。
+FINAL FANTASY XIV 相關商標及遊戲素材權利歸各權利人所有，不因 GPL 授權而自動取得散布權。本專案與 SQUARE ENIX 或遊戲官方營運團隊無關，僅供離線機制練習。目前公開發布的附件是否含有可重新散布的第三方素材尚未核實；建議暫停散布，待權利確認及完整對應原始碼備妥後再行發布。
