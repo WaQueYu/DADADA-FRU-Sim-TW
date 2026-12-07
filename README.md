@@ -1,16 +1,16 @@
 # DADADA FRU-Sim TW
 
-![版本](https://img.shields.io/badge/version-v0.6_Beta-blue) ![平台](https://img.shields.io/badge/platform-Windows_x64-lightgrey) ![語言](https://img.shields.io/badge/language-繁體中文-brightgreen) ![授權](https://img.shields.io/badge/code_license-GPL--3.0-blue)
+![版本](https://img.shields.io/badge/tested-v0.10_Beta-blue) ![平台](https://img.shields.io/badge/platform-Windows_x64-lightgrey) ![語言](https://img.shields.io/badge/language-繁體中文-brightgreen) ![授權](https://img.shields.io/badge/code_license-GPL--3.0-blue)
 
 **絕光暗未來殲滅戰（絕伊甸）｜台服繁體中文練習模擬器**
 
 以 Waju-Sims / FRU-Sim 為基礎的非官方單人離線練習修改版，透過七名 NPC 隊友練習台服常用攻略。
 
-- 目前穩定使用版本：**v0.6 Beta**（已由使用者於 Windows 試玩確認）
+- 最新實機測試版本：**v0.10 Beta**（使用者及朋友回報現有 P2～P5 練習項目運作正常）
 - 支援平台：Windows x64
-- 發布狀態：2026/12/07 已建立公開的 v0.6 預發布版本（Pre-release）。
+- GitHub 已發布版本：**v0.6 Beta**；v0.10 正在準備發布，尚未上傳執行檔。
 
-**[版本資訊與附件狀態](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.6)** · [操作說明](docs/使用說明.md) · [更新紀錄](CHANGELOG.md)
+**[現有 v0.6 版本資訊與附件狀態](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.6)** · [操作說明](docs/使用說明.md) · [更新紀錄](CHANGELOG.md)
 
 > 注意：完整對應原始碼與第三方素材散布權仍待確認，建議暫停對外散布執行檔。
 
@@ -34,6 +34,15 @@
 - P4-2 預設 NPC 自動提供團隊減傷；另可選手動模式。
 - 可直接啟動 EXE；額外診斷日誌為選用功能。
 
+## v0.10 新功能（尚未上架）
+
+- P4-2 NPC 白圈分配、路徑避讓及消耗資格判定改善；保留真正的機制失敗及連帶原因。
+- 自標 HUD 可按住 Alt 拖曳，滾輪縮放 50%～150%，自動儲存位置及大小。
+- P3-1、P4-2 自標預設整合至原版技能快捷列，亦可切回獨立面板。
+- 攻擊 1／2、鎖鏈 1／2、攻擊 1～4 等組合圖示完整顯示；保留職能區分及錯標提醒。
+- 保留原有 P2～P5 攻略與 P4-2 A／C 回返散開；取消的 v0.7 修改未納入。
+- [v0.10 發布準備及版本介紹](docs/v0.10-release.md)
+
 ## 下載與使用
 
 [v0.6 Beta 版本頁面](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.6) 已發布；目前附件仍待完整原始碼及素材授權確認。
@@ -54,7 +63,7 @@
 
 ## 已知限制
 
-仍為 Beta；部分技能名稱採描述性翻譯，場標依圖片估算，傷害、護盾與減傷為簡化模擬。並未完整驗證所有隨機配置，也不能取代遊戲內實戰。P5 尚有未完成的機制細節。
+仍為 Beta；部分技能名稱採描述性翻譯，場標依圖片估算，傷害、護盾與減傷為簡化模擬。並未完整驗證所有隨機配置，也不能取代遊戲內實戰。P5 現有獨立練習項目已獲朋友實機測試正常的回報；完整連續時間軸、LB3 等擴充尚未完成。上述回報不代表窮舉所有配置。
 
 ## 原作者及攻略來源
 
