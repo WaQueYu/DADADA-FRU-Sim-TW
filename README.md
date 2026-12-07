@@ -1,6 +1,6 @@
 # DADADA FRU-Sim TW
 
-![版本](https://img.shields.io/badge/tested-v0.10_Beta-blue) ![平台](https://img.shields.io/badge/platform-Windows_x64-lightgrey) ![語言](https://img.shields.io/badge/language-繁體中文-brightgreen) ![授權](https://img.shields.io/badge/code_license-GPL--3.0-blue)
+![版本](https://img.shields.io/badge/version-v0.10_Beta-blue) ![平台](https://img.shields.io/badge/platform-Windows_x64-lightgrey) ![語言](https://img.shields.io/badge/language-繁體中文-brightgreen) ![授權](https://img.shields.io/badge/code_license-GPL--3.0-blue)
 
 **絕光暗未來殲滅戰（絕伊甸）｜台服繁體中文練習模擬器**
 
@@ -8,9 +8,9 @@
 
 - 最新實機測試版本：**v0.10 Beta**（使用者及朋友回報現有 P2～P5 練習項目運作正常）
 - 支援平台：Windows x64
-- GitHub 已發布版本：**v0.6 Beta**；v0.10 正在準備發布，尚未上傳執行檔。
+- GitHub 最新已發布版本：**v0.10 Beta**（2026/12/07 公開預發布）；v0.6 保留為歷史版本。
 
-**[現有 v0.6 版本資訊與附件狀態](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.6)** · [操作說明](docs/使用說明.md) · [更新紀錄](CHANGELOG.md)
+**[v0.10 版本資訊與附件狀態](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.10)** · [操作說明](docs/使用說明.md) · [更新紀錄](CHANGELOG.md)
 
 > 注意：完整對應原始碼與第三方素材散布權仍待確認，建議暫停對外散布執行檔。
 
@@ -34,27 +34,29 @@
 - P4-2 預設 NPC 自動提供團隊減傷；另可選手動模式。
 - 可直接啟動 EXE；額外診斷日誌為選用功能。
 
-## v0.10 新功能（尚未上架）
+## v0.10 新功能
 
 - P4-2 NPC 白圈分配、路徑避讓及消耗資格判定改善；保留真正的機制失敗及連帶原因。
 - 自標 HUD 可按住 Alt 拖曳，滾輪縮放 50%～150%，自動儲存位置及大小。
 - P3-1、P4-2 自標預設整合至原版技能快捷列，亦可切回獨立面板。
 - 攻擊 1／2、鎖鏈 1／2、攻擊 1～4 等組合圖示完整顯示；保留職能區分及錯標提醒。
 - 保留原有 P2～P5 攻略與 P4-2 A／C 回返散開；取消的 v0.7 修改未納入。
-- [v0.10 發布準備及版本介紹](docs/v0.10-release.md)
+- [v0.10 版本介紹](docs/v0.10-release.md)
 
 ## 下載與使用
 
-[v0.6 Beta 版本頁面](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.6) 已發布；目前附件仍待完整原始碼及素材授權確認。
+[v0.10 Beta 版本頁面](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.10) 已公開預發布；附件仍待完整對應原始碼及素材授權確認。歷史版本：[v0.6 Beta](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.6)。
 
 | 項目 | 資訊 |
 | --- | --- |
-| 附件 | DADADA_FRU_TW_v0.6.rar |
-| 容量 | 240.76 MB（240,760,641 bytes） |
+| 附件 | DADADA_FRU_TW_v0.10.rar |
+| 容量 | 240.66 MB（240,663,189 bytes） |
 | 平台 | Windows x64 |
-| SHA-256（GitHub 記錄） | `e8f1e8ea1447dd484d064b5fc0119d0a4f4d0e241af5e610e4c7d6fbc8afccab` |
+| SHA-256（GitHub 記錄） | `a0e784ea116ae75a2572c451466084ce4aa66b02c16270ef405d6987977ba7f7` |
 
-已有合法取得的相容 v0.6 執行檔者，可將同名 EXE 和 PCK 放在同一資料夾，直接啟動 EXE，無須安裝 Godot 或額外插件。詳細操作及檔案校驗請見使用說明。
+上述校驗碼來自 GitHub 附件紀錄，尚未獨立下載解壓確認內部版本。
+
+已有合法取得的相容 v0.10 執行檔者，可將同名 EXE 和 PCK 放在同一資料夾，直接啟動 EXE，無須安裝 Godot 或額外插件。詳細操作及檔案校驗請見使用說明。
 
 - [繁體中文操作說明](docs/使用說明.md)
 - [版本更新紀錄](CHANGELOG.md)
