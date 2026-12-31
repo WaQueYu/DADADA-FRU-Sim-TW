@@ -1,0 +1,8 @@
+# Godot cache and local output
+.godot/
+logs/
+*.log
+*.exe
+*.pck
+*.dmp
+export_credentials.cfg
