@@ -1,5 +1,13 @@
 # 更新紀錄
 
+## [v0.18.4 Beta](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.18.4) · 2027-01-01
+
+- P2 鑽石星塵的薄冰與凝視分身改用希瓦模型，保留原有朝向、滑行及前後安全區判定。
+- 修正 P1 在 OpenGL 相容模式退出時的紋理釋放警告。
+- 原版場景入口移至進階設定，切換前會提示將結束目前演練。
+- 同步版本資訊。使用 v0.18.1 完整版搭配[離線更新包](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.4/DADADA_FRU_TW_v0.18.4_Update.zip)，舊版保留可回退。
+- 更新包 SHA-256 `a15870eda866ed0a64bddf3cf5affd49d5877819cc54246e60fc3399751aa79c`。
+
 ## v0.18.1 Beta · 2026-12-31
 
 - 首次開啟選單時分批載入場景，提早進入 P1 時會顯示進度。
