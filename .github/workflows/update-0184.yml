@@ -13,14 +13,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 4
+          fetch-depth: 6
       - name: Verify offline update
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          $emails = git log -3 --format='%ae%n%ce'
+          $emails = git log -5 --format='%ae%n%ce'
           if ($emails | Where-Object { $_ -notmatch '@users\.noreply\.github\.com$' }) {throw 'Check commit privacy'}
-          if ((git hash-object updates/v0.18.4/Update.ps1) -ne '50a00b86a3d4b57d9fdf4200090cd95849a7718d' -and (git rev-parse HEAD:updates/v0.18.4/Update.ps1) -ne '50a00b86a3d4b57d9fdf4200090cd95849a7718d') { throw 'Unexpected patch' }
+          if ((git hash-object updates/v0.18.4/Update.ps1) -ne '3daaa208ee3d91f5421c3b3f667f300a8eba724b' -and (git rev-parse HEAD:updates/v0.18.4/Update.ps1) -ne '3daaa208ee3d91f5421c3b3f667f300a8eba724b') { throw 'Unexpected patch' }
           Invoke-WebRequest 'https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.1/DADADA_FRU_TW_v0.18.1_Beta_Win64.zip' -OutFile base.zip
           if ((Get-FileHash base.zip).Hash -ne 'ea4d3ef197442e72889ddd58c60ad7898ee29c3b1a91a61360e8ee13b9d516af') { throw 'Invalid base' }
           Expand-Archive base.zip game
