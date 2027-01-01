@@ -1,0 +1,87 @@
+name: Verify and attach v0.18.4 Windows package
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/full-0184.yml']
+permissions:
+  contents: write
+jobs:
+  full:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble from published files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if (git log -1 --format='%ae%n%ce' | Where-Object { $_ -notmatch '@users\.noreply\.github\.com$' }) {throw 'Check commit privacy'}
+          $url='https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download'
+          Invoke-WebRequest "$url/v0.18.1/DADADA_FRU_TW_v0.18.1_Beta_Win64.zip" -OutFile base.zip
+          Invoke-WebRequest "$url/v0.18.4/DADADA_FRU_TW_v0.18.4_Update.zip" -OutFile patch.zip
+          if ((Get-FileHash base.zip).Hash -ne 'ea4d3ef197442e72889ddd58c60ad7898ee29c3b1a91a61360e8ee13b9d516af') {throw 'Base version mismatch'}
+          if ((Get-FileHash patch.zip).Hash -ne 'a15870eda866ed0a64bddf3cf5affd49d5877819cc54246e60fc3399751aa79c') {throw 'Update mismatch'}
+          Expand-Archive base.zip game
+          Expand-Archive patch.zip game
+          Push-Location game
+          powershell.exe -NoProfile -File .\Update.ps1
+          if ($LASTEXITCODE) {throw 'Install failed'}
+          Pop-Location
+      - name: Check package and privacy
+        shell: python
+        run: |
+          import hashlib,zipfile,re
+          from pathlib import Path
+          root=Path('game/v0.18.4')
+          expected={'DADADA_FRU_TW.exe':'967d9f53526b1e61f78e3cf6e496433c5b7704db6de3cf8d70b53a3d0d6a2bef','DADADA_FRU_TW.pck':'73aaafdb8f3e88010735a8aa53d3189944263584213a86563a497f606dee68ab'}
+          assert {p.name for p in root.iterdir()}==set(expected)|{'授權資訊','Compatibility.cmd'}
+          assert any((root/'授權資訊').rglob('*.txt'))
+          files=[p for p in root.rglob('*') if p.is_file()]
+          with zipfile.ZipFile('DADADA_FRU_TW_v0.18.4_Beta_Win64.zip','x',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for p in files:
+                  name=p.relative_to(root).as_posix()
+                  if name in expected:
+                      with p.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==expected[name]
+                  else:
+                      assert name=='Compatibility.cmd' or (name.startswith('授權資訊/') and p.suffix.lower() in ['.txt','.md'])
+                      assert not re.search(rb'(?i)[\w.+-]+@[\w.-]+\.[a-z]{2,}|github_pat_|ghp_|BEGIN [A-Z ]*PRIVATE KEY|api[_-]?key\s*[:=]|[a-z]:[\\/]users[\\/]',p.read_bytes()+name.encode())
+                  z.write(p,name)
+          print('FULL_CONTENT_OK',len(files))
+      - name: Attach and verify public download
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $file='DADADA_FRU_TW_v0.18.4_Beta_Win64.zip'
+          $link="https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.4/$file"
+          $digest=(Get-FileHash $file).Hash
+          $assets=gh release view v0.18.4 --json assets --jq '.assets[].name'
+          if ($LASTEXITCODE -or $assets -notcontains 'DADADA_FRU_TW_v0.18.4_Update.zip') {throw 'Check existing release'}
+          if ($assets -notcontains $file) {
+            gh release upload v0.18.4 $file
+            if ($LASTEXITCODE) {throw 'Upload failed'}
+          }
+          Invoke-WebRequest $link -OutFile downloaded.zip -MaximumRetryCount 3 -RetryIntervalSec 5
+          if ((Get-FileHash downloaded.zip).Hash -ne $digest) {throw 'Download mismatch'}
+          Expand-Archive downloaded.zip verify
+          if ((Get-FileHash verify/DADADA_FRU_TW.pck).Hash -ne '73aaafdb8f3e88010735a8aa53d3189944263584213a86563a497f606dee68ab') {throw 'PCK mismatch'}
+          $notes=@"
+          **[下載 v0.18.4 Beta 完整版（Windows x64）]($link)**
+
+          完整解壓至新資料夾，雙擊 DADADA_FRU_TW.exe 即可開始。不需舊版。若 DirectX 12 無法啟動，請使用 Compatibility.cmd。
+
+          P2 薄冰與凝視分身改用希瓦模型，保留原有機制判定。修正 P1 相容模式退出警告，原版場景入口收進進階設定。
+
+          已有 v0.18.1 的玩家也可選用 [更新包](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.4/DADADA_FRU_TW_v0.18.4_Update.zip)，解壓到原版 EXE 旁並執行 Update.cmd。兩種安裝方式擇一即可。
+
+          完整版 SHA-256 $digest
+
+          [v0.18.1 修改原始碼](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.1/DADADA_FRU_TW_v0.18.1_Modified_Source.zip) · [v0.18.4 更新程式](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/tree/main/updates/v0.18.4) · [授權與來源](https://github.com/WaQueYu/DADADA-FRU-Sim-TW#原作者及攻略來源)
+          "@
+          $notes | Set-Content -Encoding utf8 notes.md
+          gh release edit v0.18.4 --notes-file notes.md
+          if ($LASTEXITCODE) {throw 'Notes failed'}
+          Write-Host "FULL_VERIFIED $digest $((Get-Item downloaded.zip).Length)"
