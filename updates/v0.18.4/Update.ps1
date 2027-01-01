@@ -7,7 +7,11 @@ $dst=Join-Path $src 'v0.18.4'
 $exe='DADADA_FRU_TW.exe'
 $pack='DADADA_FRU_TW.pck'
 function Assert-FileHash($path,$expected) {
-    if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $expected) { throw "Unexpected file version: $path" }
+    $algo=[Security.Cryptography.SHA256]::Create()
+    $stream=[IO.File]::OpenRead($path)
+    try { $actual=[BitConverter]::ToString($algo.ComputeHash($stream)).Replace('-','') }
+    finally { $stream.Dispose(); $algo.Dispose() }
+    if ($actual -ne $expected) { throw "Unexpected file version: $path" }
 }
 Assert-FileHash "$src\$exe" '967d9f53526b1e61f78e3cf6e496433c5b7704db6de3cf8d70b53a3d0d6a2bef'
 Assert-FileHash "$src\$pack" '283fb3d89ff7bf640d3649a9572de38b29af994bbc7f7a2109af0a1ffc6628c5'
