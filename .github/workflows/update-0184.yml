@@ -1,0 +1,45 @@
+name: Windows update v0.18.4
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-0184.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - name: Verify offline update
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $emails = git log -3 --format='%ae%n%ce'
+          if ($emails | Where-Object { $_ -notmatch '@users\.noreply\.github\.com$' }) {throw 'Check commit privacy'}
+          if ((git hash-object updates/v0.18.4/Update.ps1) -ne '50a00b86a3d4b57d9fdf4200090cd95849a7718d' -and (git rev-parse HEAD:updates/v0.18.4/Update.ps1) -ne '50a00b86a3d4b57d9fdf4200090cd95849a7718d') { throw 'Unexpected patch' }
+          Invoke-WebRequest 'https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.1/DADADA_FRU_TW_v0.18.1_Beta_Win64.zip' -OutFile base.zip
+          if ((Get-FileHash base.zip).Hash -ne 'ea4d3ef197442e72889ddd58c60ad7898ee29c3b1a91a61360e8ee13b9d516af') { throw 'Invalid base' }
+          Expand-Archive base.zip game
+          $package='DADADA_FRU_TW_v0.18.4_Update.zip'
+          Compress-Archive -Path updates/v0.18.4/Update.ps1,updates/v0.18.4/Update.cmd -DestinationPath $package
+          Expand-Archive $package game
+          Push-Location game
+          cmd.exe /c Update.cmd
+          if ((Get-FileHash v0.18.4/DADADA_FRU_TW.pck).Hash -ne '73aaafdb8f3e88010735a8aa53d3189944263584213a86563a497f606dee68ab') {throw 'Invalid result'}
+          Pop-Location
+          Write-Host 'FRU_PRIVACY_AND_UPDATE_OK'
+      - name: Publish and verify
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $package='DADADA_FRU_TW_v0.18.4_Update.zip'
+          gh release create v0.18.4 $package --target "$env:GITHUB_SHA" --prerelease --title 'v0.18.4 Beta · 希瓦分身與相容模式修正' --notes '適用 Windows x64 v0.18.1。將更新包解壓到原版 EXE 同層，執行 Update.cmd，完成後開啟 v0.18.4 資料夾內的 EXE。原版保留可回退。'
+          if ($LASTEXITCODE) { throw 'Release failed' }
+          Invoke-WebRequest "https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.4/$package" -OutFile downloaded.zip
+          if ((Get-FileHash $package).Hash -ne (Get-FileHash downloaded.zip).Hash) {throw 'Download failed'}
+          Write-Host "FRU_VERIFY_OK $((Get-FileHash downloaded.zip).Hash)"
