@@ -2,12 +2,16 @@
 
 《FINAL FANTASY XIV》絕光暗未來殲滅戰的繁體中文單人離線模擬器。選擇自己的職能，與七名電腦隊友一起練習日野打法。
 
+**[下載 v0.18.4 Beta 更新包（Windows x64）](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.4/DADADA_FRU_TW_v0.18.4_Update.zip)**　·　[更新說明](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.18.4)
+
+首次使用請先下載並解壓下方的 v0.18.1 完整版。已經有 v0.18.1 的玩家只需下載更新包。
+
 **[下載 v0.18.1 Beta 完整版（Windows x64 · 297 MiB）](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.1/DADADA_FRU_TW_v0.18.1_Beta_Win64.zip)**　·　[GitHub Release](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.18.1)
 
 ## 開始演練
 
-1. 下載 ZIP，完整解壓縮到新資料夾。
-2. 將 `DADADA_FRU_TW.exe` 和 `DADADA_FRU_TW.pck` 放在同一資料夾，雙擊 EXE 啟動。
+1. 關閉演練室，將更新包裡的 `Update.cmd` 和 `Update.ps1` 解壓到 v0.18.1 的 EXE 旁。
+2. 雙擊 `Update.cmd`，完成後開啟新資料夾 `v0.18.4` 內的 `DADADA_FRU_TW.exe`。原版仍可直接啟動。
 3. 選擇起始段落、職能與練習模式，按下「開始演練」。
 
 若 DirectX 12 無法啟動，請改用同一資料夾內的 `Compatibility.cmd`。
@@ -25,7 +29,7 @@
 | F7 | 重新分配並重試 |
 | F8 | 開啟演練選單 |
 
-部分機制的距離與時間採用練習設定，可能與遊戲實戰有差異。使用 OpenGL 相容模式時，關閉程式可能出現紋理釋放警告。
+部分機制的距離與時間採用練習設定，可能與遊戲實戰有差異。v0.18.4 已修正 P1 在 OpenGL 相容模式下退出時的紋理釋放警告。
 
 [問題回報](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/issues)
 
@@ -36,4 +40,4 @@
 - [Y 字擊退版本](https://github.com/etnAtker/FRU-Sim/releases/tag/add-y-kb)
 - [FF14 日區高難攻略翻譯整理](https://nishi-ffxiv.notion.site/FF14-3105013ee28f805ea20fd46c100ae53d?p=3225013ee28f80e4a3e9fec4e22d98de&pm=s)
 
-本專案為非官方作品，與 SQUARE ENIX 無關。相關商標與素材歸原權利人所有。本專案修改部分的原始碼見 [Release](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.18.1) 附件；完整對應原始碼與第三方素材散布權尚待確認，詳見[授權文件](LICENSE)，壓縮包內另附「授權資訊」資料夾。
+本專案為非官方作品，與 SQUARE ENIX 無關。相關商標與素材歸原權利人所有。[v0.18.4 更新程式](updates/v0.18.4) 隨庫提供。v0.18.1 修改部分的原始碼見 [Release](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.18.1) 附件；完整對應原始碼與第三方素材散布權尚待確認，詳見[授權文件](LICENSE)，壓縮包內另附「授權資訊」資料夾。
