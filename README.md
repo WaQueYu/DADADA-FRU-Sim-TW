@@ -2,19 +2,24 @@
 
 《FINAL FANTASY XIV》絕光暗未來殲滅戰的繁體中文單人離線模擬器。選擇自己的職能，與七名電腦隊友一起練習日野打法。
 
-**[下載 v0.18.4 Beta 更新包（Windows x64）](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.4/DADADA_FRU_TW_v0.18.4_Update.zip)**　·　[更新說明](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.18.4)
-
-首次使用請先下載並解壓下方的 v0.18.1 完整版。已經有 v0.18.1 的玩家只需下載更新包。
-
-**[下載 v0.18.1 Beta 完整版（Windows x64 · 297 MiB）](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.1/DADADA_FRU_TW_v0.18.1_Beta_Win64.zip)**　·　[GitHub Release](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.18.1)
+**[下載 v0.18.4 Beta 完整版（Windows x64 · 286 MiB）](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.4/DADADA_FRU_TW_v0.18.4_Beta_Win64.zip)**　·　[版本說明](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.18.4)
 
 ## 開始演練
 
-1. 關閉演練室，將更新包裡的 `Update.cmd` 和 `Update.ps1` 解壓到 v0.18.1 的 EXE 旁。
-2. 雙擊 `Update.cmd`，完成後開啟新資料夾 `v0.18.4` 內的 `DADADA_FRU_TW.exe`。原版仍可直接啟動。
+1. 將完整版 ZIP 完整解壓到新資料夾，不需要安裝舊版或另外執行更新包。
+2. 雙擊 `DADADA_FRU_TW.exe`。請將同名的 `.pck` 留在同一資料夾。若 DirectX 12 無法啟動，請改用 `Compatibility.cmd`。
 3. 選擇起始段落、職能與練習模式，按下「開始演練」。
 
-若 DirectX 12 無法啟動，請改用同一資料夾內的 `Compatibility.cmd`。
+<details>
+<summary>已有 v0.18.1 的玩家、歷史版本與校驗碼</summary>
+
+也可選用 [v0.18.4 離線更新包](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/download/v0.18.4/DADADA_FRU_TW_v0.18.4_Update.zip)。關閉演練室，將更新包內兩個檔案解壓至 v0.18.1 的 EXE 旁，執行 `Update.cmd`。更新完成後開啟新資料夾 `v0.18.4` 內的 EXE。原版保留可回退。
+
+[歷史版本 v0.18.1](https://github.com/WaQueYu/DADADA-FRU-Sim-TW/releases/tag/v0.18.1)
+
+完整版 SHA-256 `579c83688c39a04bdfa791d1c535e5002c5ffc353f01dff066318ddda2b657a4`
+
+</details>
 
 ## 練習功能
 
